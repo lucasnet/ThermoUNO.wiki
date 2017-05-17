@@ -14,6 +14,7 @@ How Arduino can communicate with a REST service?
 Arduino hasn't a time clock inside itself. So what's the better solution between the follows: 
 a) Every X seconds, Arduino sends data to SaaS (X is a number of seconds decided by Arduino internal clock).   
 b) Arduino waits a request from Saas and it makes a response containing data. 
+
 The main problem is "direction" of data: from Arduino to SaaS, or from SaaS to Arduino?
 
 This choice will be much important, because it decides the roadmap of project.
