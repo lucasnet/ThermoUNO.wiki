@@ -6,7 +6,7 @@ The goals of this project are these:
 
 In deep, we're looking for understand these aspects:
 1) Communication between Arduino and esp8266 module.  
-What is the right way which Arduino and esp8266 can communicate themselves: serial communication? with an external library?
+What is the right way which Arduino and esp8266 can communicate themselves: serial communication or with an external library?
 2) Communication between Arduino and SaaS Server: how Arduino can communicate with a REST service?
 Arduino hasn't a time clock inside itself. So what's the better solution between the follows:  
 a) Every X seconds, Arduino sends data to SaaS (X is a number of seconds decided by Arduino internal clock).  
