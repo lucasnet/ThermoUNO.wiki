@@ -30,5 +30,7 @@ The configuration commands are a series of AT commands needed for network and wi
 
 These commands send wireless and network parameters to esp8266. They are sent from Arduino to esp8266 directly without any particular software, only using Arduino as a bridge (i.e. read from SoftwareSerial and write to Serial, read from Serial and write to SoftwareSerial).
 
-We supposed to know wifi ssid, so we also supposed we don't need to discover wifi networks.
+We supposed to know wifi ssid, so we don't need to discover wifi networks.
+
+After wireless and network configuration, we can start sending data on the net.
 
