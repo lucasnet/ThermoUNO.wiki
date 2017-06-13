@@ -16,12 +16,19 @@ How Arduino can communicate with a REST service?
 Arduino and Esp8266 can communicate in two different ways: with serial communication or with an external library. 
 We'll not mention that particular scenario where Esp8266 acts a stand-alone webserver, without needs of Arduino.
 
-There are several libraries that make communication between Arduino and esp8266, but we prefer use serial communication, so we'll follow this way.
+There are several libraries that make communication work between Arduino and esp8266, but we prefer use serial communication because it use only standard Arduino libraries.
+We also know there is a little big problem between Arduino UNO board (our board) and serial ports: Arduino UNO has only one serial port, but we need two of these (one for pc communication, one for esp8266 communication). So we'll use a software serial to simulate the second serial port and to communicate with esp8266; we'll use the Serial port for communication between Pc and Arduino, and SoftwareSerial port for communication between Arduino and esp8266.
 
-Following esp8266 documentation, we can divide AT commands list in two separate parts: the communication configuration and the communication itself.
+Following esp8266 documentation, we can divide AT commands list in two separate parts: the configuration commands and the communication commands.
 
-The communication configuration lists a series of AT commands needed for network and wifi configuration:
-AT0: 
-AT+CWLAP
-AT+CDDED
+The configuration commands are a series of AT commands needed for network and wifi configuration:
+* AT+CWJAP_DEF: set WIFI SSID (i.e. "Telecom-xxxxxxx");
+* AT+CWJAP_DEF: set WIFI password;
+* AT+CIPSTA_DEF: set ip address (i.e. "192.168.1.100");
+* AT+CIPSTA_DEF: set net mask (i.e. "255.255.255.0");
+* AT+CIPSTA_DEF: set gateway (i.e. "192.168.1.1").
+
+These commands send wireless and network parameters to esp8266. They are sent from Arduino to esp8266 directly without any particular software, only using Arduino as a bridge (i.e. read from SoftwareSerial and write to Serial, read from Serial and write to SoftwareSerial).
+
+We supposed to know wifi ssid, so we also supposed we don't need to discover wifi networks.
 
