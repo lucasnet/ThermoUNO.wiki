@@ -14,7 +14,7 @@ How Arduino can communicate with a REST service?
 
 ## Communication between Arduino and Esp8266
 Arduino and Esp8266 can communicate in two different ways: with serial communication or with an external library. 
-We'll not mention that particular scenario where Esp8266 acts a stand-alone webserver, without needs of Arduino.
+We'll not mention that particular scenario where Esp8266 acts a stand-alone webserver, without needs of Arduino, because it's not an interesting use case for us.
 
 There are several libraries that make communication work between Arduino and esp8266, but we prefer use serial communication because it use only standard Arduino libraries.
 We also know there is a little big problem between Arduino UNO board (our board) and serial ports: Arduino UNO has only one serial port, but we need two of these (one for pc communication, one for esp8266 communication). So we'll use a software serial to simulate the second serial port and to communicate with esp8266; we'll use the Serial port for communication between Pc and Arduino, and SoftwareSerial port for communication between Arduino and esp8266.
@@ -28,9 +28,19 @@ The configuration commands are a series of AT commands needed for network and wi
 * AT+CIPSTA_DEF: set net mask (i.e. "255.255.255.0");
 * AT+CIPSTA_DEF: set gateway (i.e. "192.168.1.1").
 
-These commands send wireless and network parameters to esp8266. They are sent from Arduino to esp8266 directly without any particular software, only using Arduino as a bridge (i.e. read from SoftwareSerial and write to Serial, read from Serial and write to SoftwareSerial).
+These commands send wireless and network parameters to esp8266. They are sent from Arduino to esp8266 directly without any particular software, only using Arduino serial console and esp8266 module connected to the board. So Arduino acts simply as a bridge between the module and the user (i.e. it reads from SoftwareSerial and it writes to Serial, it reads from Serial and it writes to SoftwareSerial).
 
-We supposed to know wifi ssid, so we don't need to discover wifi networks.
+PS. We supposed to know wifi ssid, so we don't need to discover wifi networks.
 
-After wireless and network configuration, we can start sending data on the net.
+After we have configured wireless and network, we can start sending data on the net using esp8266 module, so it's time to discover communication commands:
+* AT+CIPMUX=1: enables multiple connections;
+* AT+CIPSTART=1, "TCP", server, port : connecting to "server" on "port" using TCP protocol;
+* AT+CIPSEND=1, data: sending data;
+* AT+CIPCLOSE=1: closing connection.
+
+While "Cipmux" command must be used only one time, others must be used every time a transmission is needed (following classical pattern: connect to server, send data, close connection).
+
+
+
+
 
