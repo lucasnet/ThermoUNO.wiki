@@ -5,10 +5,8 @@ The goals of this project are these:
 2) Send these values to a server (SaaS) via wireless, with an esp8266 module.
 
 In deep, we're looking for understand these aspects:
-1) Communication between Arduino and esp8266 module.  
-What is the right way which Arduino and esp8266 can communicate themselves: serial communication or with an external library?
-2) Communication between Arduino and SaaS Server.  
-How Arduino can communicate with a REST service?
+1) Communication between Arduino and esp8266 module.
+2) Communication between Arduino and SaaS Server.
 
 
 
