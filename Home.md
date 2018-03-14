@@ -14,7 +14,7 @@ In deep, we're looking for understand these aspects:
 Arduino and Esp8266 can communicate in two different ways: with serial communication or with an external library. 
 We'll not mention that particular scenario where Esp8266 acts a stand-alone webserver, without needs of Arduino, because it's not an interesting use case for us.
 
-There are several libraries that make communication work between Arduino and esp8266, but we prefer use serial communication because it uses only standard Arduino libraries.
+There are several libraries that make communication works between Arduino and esp8266, but we prefer use serial communication because it uses only standard Arduino libraries.
 We also know there is a little big problem between Arduino UNO board (our board) and serial ports: Arduino UNO has only one serial port, but we need two of these (one for pc communication, one for esp8266 communication). So we'll use a software serial to simulate the second serial port and to communicate with esp8266; we'll use the Serial port for communication between Pc and Arduino, and SoftwareSerial port for communication between Arduino and esp8266.
 
 Following esp8266 documentation, we can divide AT commands list in two separate parts: the configuration commands and the communication commands.
