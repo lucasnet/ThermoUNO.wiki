@@ -41,7 +41,7 @@ If you don't need multiple connections, don't use CIPMUX command and in the othe
 
 Following theory, a tipical communication pattern is like this:
 * Opening a connection to "server" on "port" using TCP protocol (AT+CIPSTART = "TCP", server, port);
-* Sending "Data LENGTH" of the information we'll sending later (AT+CIPSEND=<length>);
+* Sending "Data LENGTH" of the information we'll sending later (AT+CIPSEND='length');
 * Sending data (packets in a string format)
 * Closing the connection (AT+CIPCLOSE)
 In every step above, esp8266 responds with a keywords telling us if process is working fine, or not. Typically these keywords are: OK (it says all process works fine), ERROR (it says there was an error inside process, and an addon message tells something more us about what's happened). A particular respond follows CIPSEND message: esp8266 responds with a ">" character, it means esp8266 is waiting for raw data.
