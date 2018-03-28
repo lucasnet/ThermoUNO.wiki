@@ -37,14 +37,14 @@ After we have configured wireless and network, we can start sending data on the 
 * AT+CIPCLOSE=1: closing connection.
 
 While "Cipmux" command must be used only one time in life, others must be used every time a transmission is needed (following classical pattern: connect to server, send data, close connection).
-If you don't need multiple connections, don't use CIPMUX command and in the others commands don't use first parameter (the "1" that means "connection identifiers): no multiple connections, no need to specify the connection id.
+If you don't need multiple connections, don't use CIPMUX command, it's not necessary (it's set to 0 by default). In commands above you don't use first parameter (the "1" that means "connection identifier"): no multiple connections, no need to specify the connection id.
 
 Following theory, a tipical communication pattern is like this:
 * Opening a connection to "server" on "port" using TCP protocol (AT+CIPSTART = "TCP", server, port);
-* Sending "Data LENGTH" of the information we'll sending later (AT+CIPSEND='length');
+* Sending length of the information (number of bytes) we're going to send (AT+CIPSEND='length');
 * Sending data (packets in a string format)
 * Closing the connection (AT+CIPCLOSE)
-In every step above, esp8266 responds with a keywords telling us if process is working fine, or not. Typically these keywords are: OK (it says all process works fine), ERROR (it says there was an error inside process, and an addon message tells something more us about what's happened). A particular respond follows CIPSEND message: esp8266 responds with a ">" character, it means esp8266 is waiting for raw data.
+In every step above, esp8266 responds with a keyword telling us if process is working fine, or not. Typically these keywords are: OK (it says all process works fine) and ERROR (it says there was an error inside process, and an addon message tells something more us about what's happened). A particular respond follows CIPSEND message: esp8266 responds with a ">" character, it means esp8266 is waiting for raw data.
 
 
 
