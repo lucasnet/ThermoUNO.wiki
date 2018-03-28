@@ -52,8 +52,21 @@ When you understand how Arduino and esp8266 communicate themselves, you can go o
 
 When we write "make a request" we mean two entities communicating thmeselves: a client "make a request" to a server. In our scenario the client is a system "Arduino+esp8266", and the server is a particular server, a Saas server, exposing many services. The server exposes a particular service (the HUB service) dedicated for requests coming from devices: it's a classical Http web service following REST pattern and implementing Get and Post methods.
 
-Http request on a Get method is a request for reading data from Saas, no need for this now. We only send data to server...
-Http request on a Post method otherwise is a request for sending data to Saas, and it's a request for us. 
-Let's go inside this.
+Http request on a Get method is a request for reading data from Saas, no need for this now. Otherwise Http request on a Post method is a request for sending data to Saas, and this is a request for us. Let's go inside this.
+
+An http request is a string of text following Http protocol, so it's a string like this:
+
+
+POST SERVICE_HUB/DEVICE_ID HTTP/1.1
+
+DeviceName: DEVICE_HOST
+
+Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+
+Content-Length: DATA_LENGTH
+
+POST_DATA
+
+
 
 
