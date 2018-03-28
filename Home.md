@@ -47,5 +47,13 @@ Following theory, a tipical communication pattern is like this:
 In every step above, esp8266 responds with a keyword telling us if process is working fine, or not. Typically these keywords are: OK (it says all process works fine) and ERROR (it says there was an error inside process, and an addon message tells something more us about what's happened). A particular respond follows CIPSEND message: esp8266 responds with a ">" character, it means esp8266 is waiting for raw data.
 
 
+## Communication between Arduino and Saas server
+When you understand how Arduino and esp8266 communicate themselves, you can go over to make a request for the world wide web.
+
+When we write "make a request" we mean two entities communicating thmeselves: a client "make a request" to a server. In our scenario the client is a system "Arduino+esp8266", and the server is a particular server, a Saas server, exposing many services. The server exposes a particular service (the HUB service) dedicated for requests coming from devices: it's a classical Http web service following REST pattern and implementing Get and Post methods.
+
+Http request on a Get method is a request for reading data from Saas, no need for this now. We only send data to server...
+Http request on a Post method otherwise is a request for sending data to Saas, and it's a request for us. 
+Let's go inside this.
 
 
