@@ -50,23 +50,24 @@ In every step above, esp8266 responds with a keyword telling us if process is wo
 ## Communication between Arduino and Saas server
 When you understand how Arduino and esp8266 communicate themselves, you can go over to make a request for the world wide web.
 
-When we write "make a request" we mean two entities communicating thmeselves: a client "make a request" to a server. In our scenario the client is a system "Arduino+esp8266", and the server is a particular server, a Saas server, exposing many services. The server exposes a particular service (the HUB service) dedicated for requests coming from devices: it's a classical Http web service following REST pattern and implementing Get and Post methods.
+When we write "make a request" we mean two entities communicating thmeselves: a client "makes a request" to a server. In our scenario the client is a system "Arduino+esp8266", and the server is a particular server, a Saas server, exposing many services (APIs in REST/Soap formats). The server exposes a particular service (the HUB service) dedicated for requests coming from devices: it's a classical Http web service following REST pattern and implementing Get and Post methods.
 
-Http request on a Get method is a request for reading data from Saas, no need for this now. Otherwise Http request on a Post method is a request for sending data to Saas, and this is a request for us. Let's go inside this.
+Http request on a Get method is a request for reading data from Saas: this is not an interesting request for us, because we need to "send" data, not to receive them. Http request on a Post method is a request for sending data to Saas, and this is what we need, so let's go inside.
 
-An http request is a string of text following Http protocol, so it's a string like this:
+A typical Http request with Post method is a request like this: 
 
+`POST <SERVICE_HUB>/<DEVICE_ID> HTTP/1.1`
 
-POST SERVICE_HUB/DEVICE_ID HTTP/1.1
+`DeviceName: <DEVICE_HOST>`
 
-DeviceName: DEVICE_HOST
+`Content-Type: application/x-www-form-urlencoded;charset=UTF-8`
 
-Content-Type: application/x-www-form-urlencoded;charset=UTF-8
+`Content-Length: <DATA_LENGTH>`
 
-Content-Length: DATA_LENGTH
+`<<POST_DATA>>`
 
-POST_DATA
-
-
-
-
+First line specifies destination url, with an information about http protocol used (1.1, in this case). Destination url follows Rest url-specification: `<resource>/<id>`, where "resource" is the Hub Service and the "id" is sender device id. 
+<br>Second line is a custom one and specifies the name of sender device. We will see later why we use it.
+<br>Third line is a typical http protocol line, and it says that we'll send data in a classical "form" and we'll use UTF-8 enconding in sending data.
+<br>Fourth line also is a typical http protocol line, and it specifies length of "post" data. "post" data are raw data we'll send in this request.
+<br>Last part of request is "post data" or raw data: "what" we are sending in this request. So what are we sending? we are sending three informations: 1) a temperature value, 2) an humidity value, 3) a timestamp. These data are encoded in this way: `timestamp=<value>&T=<value>&H=<value>`.
